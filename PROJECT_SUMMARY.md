@@ -11,47 +11,54 @@ All required components for the prototyping phase have been successfully impleme
 ## 📦 What Was Built
 
 ### 1. **Complete Flask Web Application**
-   - Production-ready Flask structure with blueprints
-   - Modular architecture for easy maintenance
-   - Proper separation of concerns (models, routes, templates)
+
+- Production-ready Flask structure with blueprints
+- Modular architecture for easy maintenance
+- Proper separation of concerns (models, routes, templates)
 
 ### 2. **User Authentication System**
-   - User registration with validation
-   - Secure login/logout with session management
-   - Password hashing using Werkzeug
-   - Protected routes with @login_required decorator
+
+- User registration with validation
+- Secure login/logout with session management
+- Password hashing using Werkzeug
+- Protected routes with @login_required decorator
 
 ### 3. **Expense Management Core**
-   - Full CRUD for expenses (Create, Read - Delete/Update are NOT required in this phase)
-   - Expense entries with: Date, Amount, Category, Description
-   - 7 predefined categories: Food, Transport, Bills, Entertainment, Shopping, Health, Other
-   - Real-time total expense calculation
+
+- Full CRUD for expenses (Create, Read - Delete/Update are NOT required in this phase)
+- Expense entries with: Date, Amount, Category, Description
+- 7 predefined categories: Food, Transport, Bills, Entertainment, Shopping, Health, Other
+- Real-time total expense calculation
 
 ### 4. **Database Integration**
-   - SQLite database (zero configuration required)
-   - SQLAlchemy ORM for database operations
-   - Two main tables: Users and Expenses
-   - Proper foreign key relationships
-   - Automatic timestamps on created_at fields
+
+- SQLite database (zero configuration required)
+- SQLAlchemy ORM for database operations
+- Two main tables: Users and Expenses
+- Proper foreign key relationships
+- Automatic timestamps on created_at fields
 
 ### 5. **Data Visualization**
-   - **Pie Chart**: Category-wise expense distribution
-   - **Line Chart**: Monthly spending trends (last 6 months)
-   - Interactive charts using Plotly.js
-   - Summary statistics display
+
+- **Pie Chart**: Category-wise expense distribution
+- **Line Chart**: Monthly spending trends (last 6 months)
+- Interactive charts using Plotly.js
+- Summary statistics display
 
 ### 6. **Responsive User Interface**
-   - Bootstrap 5 modern design
-   - Mobile-friendly layout
-   - Professional color scheme and typography
-   - Intuitive navigation
-   - Flash messages for user feedback
+
+- Bootstrap 5 modern design
+- Mobile-friendly layout
+- Professional color scheme and typography
+- Intuitive navigation
+- Flash messages for user feedback
 
 ### 7. **Git Version Control**
-   - Initialized Git repository
-   - .gitignore properly configured
-   - 2 commits with clear messages
-   - Ready for GitHub/GitLab integration
+
+- Initialized Git repository
+- .gitignore properly configured
+- 2 commits with clear messages
+- Ready for GitHub/GitLab integration
 
 ---
 
@@ -92,6 +99,7 @@ pro anti/
 ## 🎯 Features Checklist (Prototyping Phase Requirements)
 
 ### ✅ A. Basic User Interface & Navigation
+
 - [x] Simple web interface using HTML, CSS, Bootstrap 5
 - [x] Login page with form validation
 - [x] Registration page with error handling
@@ -100,6 +108,7 @@ pro anti/
 - [x] User feedback with flash messages
 
 ### ✅ B. User Authentication (Basic)
+
 - [x] User registration with username/email validation
 - [x] User login with credential verification
 - [x] Password hashing with Werkzeug
@@ -108,6 +117,7 @@ pro anti/
 - [x] Protected routes (login_required)
 
 ### ✅ C. Expense Management (Core Feature)
+
 - [x] Add expense entries with:
   - [x] Date selection
   - [x] Amount (numeric with 2 decimal places)
@@ -119,6 +129,7 @@ pro anti/
 - [x] Data validation on add form
 
 ### ✅ D. Database Integration
+
 - [x] SQLite database (no external setup required)
 - [x] Database models created:
   - [x] **Users table**: id, username, email, password_hash, created_at
@@ -128,6 +139,7 @@ pro anti/
 - [x] Foreign key relationships established
 
 ### ✅ E. Basic Data Visualization
+
 - [x] At least one chart implemented (actually 2):
   - [x] Category-wise expense distribution (Pie Chart)
   - [x] Monthly spending trend (Line Chart)
@@ -135,6 +147,7 @@ pro anti/
 - [x] Summary statistics
 
 ### ⏭️ NOT Required (Will be in later phases)
+
 - [ ] Expense prediction (ML)
 - [ ] Income tracking
 - [ ] Advanced filtering
@@ -158,16 +171,16 @@ Then open: **http://localhost:5000**
 
 ## 💾 Technology Stack
 
-| Layer | Technology | Version |
-|-------|-----------|---------|
-| **Framework** | Flask | 2.3.2 |
-| **Database ORM** | SQLAlchemy | 2.0.46 |
-| **Database** | SQLite | Built-in |
-| **Authentication** | Flask-Login | 0.6.2 |
-| **Frontend** | Bootstrap | 5.3.0 |
-| **Charts** | Plotly.js | 5.14.0 |
-| **Security** | Werkzeug | 2.3.6 |
-| **Python** | Python | 3.7+ |
+| Layer              | Technology  | Version  |
+| ------------------ | ----------- | -------- |
+| **Framework**      | Flask       | 2.3.2    |
+| **Database ORM**   | SQLAlchemy  | 2.0.46   |
+| **Database**       | SQLite      | Built-in |
+| **Authentication** | Flask-Login | 0.6.2    |
+| **Frontend**       | Bootstrap   | 5.3.0    |
+| **Charts**         | Plotly.js   | 5.14.0   |
+| **Security**       | Werkzeug    | 2.3.6    |
+| **Python**         | Python      | 3.7+     |
 
 ---
 
@@ -176,29 +189,32 @@ Then open: **http://localhost:5000**
 ### Backend Files
 
 **[run.py](run.py)** - Application entry point
+
 - Creates Flask app instance
 - Configures Flask
 - Initializes database
 - Runs development server on port 5000
 
-**[app/__init__.py](app/__init__.py)** - Flask app factory
+**[app/**init**.py](app/__init__.py)** - Flask app factory
+
 - Creates Flask application
 - Configures SQLAlchemy and Flask-Login
 - Registers blueprints
 - Creates database tables on startup
 
 **[app/models.py](app/models.py)** - Database models
+
 - `User` class: Stores user credentials and relationships
 - `Expense` class: Stores expense records with user reference
 - Password hashing methods
 - User loader for Flask-Login
 
 **[app/routes.py](app/routes.py)** - Application routes
+
 - **Authentication routes:**
   - `/register` - User registration
   - `/login` - User login
   - `/logout` - User logout
-  
 - **Main routes:**
   - `/` - Redirect to dashboard or login
   - `/dashboard` - View all expenses
@@ -208,6 +224,7 @@ Then open: **http://localhost:5000**
 ### Frontend Files
 
 **[app/templates/base.html](app/templates/base.html)** - Base template
+
 - Navigation bar for authenticated users
 - Flash message display
 - Bootstrap 5 setup
@@ -215,18 +232,21 @@ Then open: **http://localhost:5000**
 - Custom CSS styling
 
 **[app/templates/login.html](app/templates/login.html)** - Login page
+
 - Username and password fields
 - Submit button
 - Link to registration page
 - Form validation
 
 **[app/templates/register.html](app/templates/register.html)** - Registration page
+
 - Username, email, password fields
 - Password confirmation
 - Submit button
 - Link to login page
 
 **[app/templates/dashboard.html](app/templates/dashboard.html)** - Dashboard page
+
 - Statistics cards (total expenses, number of entries)
 - Action buttons (Add Expense, View Analytics)
 - Expense list table
@@ -234,6 +254,7 @@ Then open: **http://localhost:5000**
 - New expense prompt if empty
 
 **[app/templates/add_expense.html](app/templates/add_expense.html)** - Add expense form
+
 - Date picker
 - Amount input (numeric)
 - Category dropdown
@@ -242,6 +263,7 @@ Then open: **http://localhost:5000**
 - Cancel button
 
 **[app/templates/analytics.html](app/templates/analytics.html)** - Analytics page
+
 - Category distribution pie chart
 - Monthly trend line chart
 - Summary statistics
@@ -251,6 +273,7 @@ Then open: **http://localhost:5000**
 ### Configuration Files
 
 **[requirements.txt](requirements.txt)** - Python dependencies
+
 - Flask==2.3.2
 - Flask-SQLAlchemy==3.0.5
 - Flask-Login==0.6.2
@@ -259,13 +282,15 @@ Then open: **http://localhost:5000**
 - plotly==5.14.0
 
 **[.gitignore](.gitignore)** - Git ignore patterns
-- __pycache__ directories
+
+- **pycache** directories
 - Virtual environment
-- Database files (*.db, *.sqlite)
+- Database files (_.db, _.sqlite)
 - IDE files (.vscode, .idea)
 - Generated files
 
 **[.env.example](.env.example)** - Environment template
+
 - SECRET_KEY configuration
 - FLASK_ENV setting
 - DATABASE_URL setting
@@ -273,6 +298,7 @@ Then open: **http://localhost:5000**
 ### Documentation Files
 
 **[README.md](README.md)** - Complete documentation
+
 - Project overview
 - Features list
 - Technology stack
@@ -283,6 +309,7 @@ Then open: **http://localhost:5000**
 - Troubleshooting
 
 **[QUICKSTART.md](QUICKSTART.md)** - Quick start guide
+
 - Platform-specific startup instructions
 - Test account information
 - First steps after login
@@ -291,12 +318,14 @@ Then open: **http://localhost:5000**
 ### Startup Scripts
 
 **[start.bat](start.bat)** - Windows startup script
+
 - Creates virtual environment if needed
 - Activates venv
 - Installs dependencies
 - Runs Flask application
 
 **[start.sh](start.sh)** - macOS/Linux startup script
+
 - Creates virtual environment if needed
 - Activates venv
 - Installs dependencies
@@ -307,12 +336,14 @@ Then open: **http://localhost:5000**
 ## 🔑 Features Explained
 
 ### Authentication System
+
 - Uses Flask-Login for session management
 - Passwords hashed with Werkzeug (PBKDF2)
 - Each user can only see their own expenses
 - Login required for accessing main features
 
 ### Expense Database Schema
+
 ```sql
 -- Users Table
 CREATE TABLE users (
@@ -336,6 +367,7 @@ CREATE TABLE expenses (
 ```
 
 ### Analytics Calculation
+
 - **Category totals**: Summer of amounts grouped by category
 - **Monthly totals**: Summary of last 6 months of expenses
 - **Charts**: Interactive Plotly.js visualizations
@@ -345,30 +377,37 @@ CREATE TABLE expenses (
 ## 🔧 How to Extend
 
 ### Add New Categories
+
 Edit [app/routes.py](app/routes.py#L128):
+
 ```python
-categories = ['Food', 'Transport', 'Bills', 'Entertainment', 
+categories = ['Food', 'Transport', 'Bills', 'Entertainment',
               'Shopping', 'Health', 'Other', 'YOUR_NEW_CATEGORY']
 ```
 
 ### Add New Database Fields
+
 1. Update model in [app/models.py](app/models.py)
 2. Update form in template
 3. Delete `expense_tracker.db` to recreate schema
 
 ### Add New Charts
+
 In [app/templates/analytics.html](app/templates/analytics.html):
+
 1. Add new `<div id="chartName"></div>`
 2. Add Plotly visualization code
 3. Pass data from [app/routes.py](app/routes.py#L135)
 
 ### Change Theme Colors
+
 Edit CSS variables in [app/templates/base.html](app/templates/base.html#L13):
+
 ```css
 :root {
-    --primary-color: #2563eb;
-    --secondary-color: #1e40af;
-    /* ... more colors ... */
+  --primary-color: #2563eb;
+  --secondary-color: #1e40af;
+  /* ... more colors ... */
 }
 ```
 
@@ -404,7 +443,7 @@ Edit CSS variables in [app/templates/base.html](app/templates/base.html#L13):
 
 Current prototype uses basic security suitable for development. Before production:
 
-1. **Change SECRET_KEY** in [app/__init__.py](app/__init__.py#L12)
+1. **Change SECRET_KEY** in [app/**init**.py](app/__init__.py#L12)
 2. **Use HTTPS** instead of HTTP
 3. **Add CSRF protection** with Flask-WTF
 4. **Rate limit** the login endpoint
@@ -420,6 +459,7 @@ Current prototype uses basic security suitable for development. Before productio
 ## 📊 Database File Location
 
 When you run the app, SQLite creates:
+
 ```
 c:\Users\DELL\OneDrive\Desktop\pro anti\instance\expense_tracker.db
 ```
@@ -431,6 +471,7 @@ The `instance/` folder is created automatically and is in .gitignore
 ## 🎓 Learning Path
 
 This project covers:
+
 - ✅ Web framework basics (Flask)
 - ✅ Database design (SQLAlchemy ORM)
 - ✅ User authentication
@@ -441,6 +482,7 @@ This project covers:
 - ✅ Project structure and best practices
 
 Ready to extend for future phases:
+
 - 📚 API development
 - 🔐 Advanced authentication (OAuth, 2FA)
 - 📱 Mobile app
@@ -453,12 +495,14 @@ Ready to extend for future phases:
 ## 📞 Support
 
 All code is well-documented with:
+
 - Inline comments explaining logic
 - Docstrings on functions (where relevant)
 - Clear variable and function names
 - Bootstrap utility classes for easy styling
 
 For questions about specific parts:
+
 - Check README.md for full documentation
 - Review QUICKSTART.md for getting started
 - Examine the code comments in each file
