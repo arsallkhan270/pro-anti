@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Analytics - Expense Tracker{% endblock %}
+
+{% block extra_css %}
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-12">
+    <h1 class="display-6 mb-4">Analytics & Insights</h1>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="row">
+  <div class="col-lg-6 mb-4">
+    <div class="card">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Expense by Category</h5>
+      </div>
+      <div class="card-body">
+        <div id="categoryChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 mb-4">
+    <div class="card">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Monthly Spending Trend</h5>
+      </div>
+      <div class="card-body">
+        <div id="monthlyChart"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary Stats -->
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Summary</h5>
+      </div>
+      <div class="card-body">
+        <p>
+          <strong>Total Spending:</strong> ${{ "%.2f"|format(amounts|sum) }}
+        </p>
+        {% if categories %}
+        <p>
+          <strong>Highest Category:</strong> {{ categories[amounts.index(amounts|max)] }} (${{
+          "%.2f"|format(amounts|max) }})
+        </p>
+        {% endif %}
+        <p>
+          <strong>Number of Categories:</strong> {{ categories|length }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-12">
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Category Distribution Chart
+  const categoryData = [{
+    labels: {{ categories| tojson }},
+  values: { { amounts | tojson } },
+  type: 'pie',
+    marker: {
+    colors: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6']
+  }
+    }];
+
+  const categoryLayout = {
+    title: '',
+    height: 400,
+    margin: { l: 0, r: 0, t: 20, b: 0 },
+    font: { family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" }
+  };
+
+  Plotly.newPlot('categoryChart', categoryData, categoryLayout, { responsive: true });
+
+  // Monthly Trend Chart
+  const monthlyData = [{
+    x: {{ months| tojson }},
+  y: { { monthly_amounts | tojson } },
+  type: 'scatter',
+    mode: 'lines+markers',
+      line: { color: '#2563eb', width: 3 },
+  marker: { size: 8, color: '#2563eb' },
+  fill: 'tozeroy',
+    fillcolor: 'rgba(37, 99, 235, 0.2)'
+    }];
+
+  const monthlyLayout = {
+    title: '',
+    xaxis: { title: 'Month' },
+    yaxis: { title: 'Amount ($)' },
+    height: 400,
+    margin: { l: 50, r: 20, t: 20, b: 50 },
+    font: { family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" },
+    hovermode: 'x unified'
+  };
+
+  Plotly.newPlot('monthlyChart', monthlyData, monthlyLayout, { responsive: true });
+</script>
+{% endblock %}
