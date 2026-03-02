@@ -17,7 +17,8 @@ def create_app():
     # Initialize extensions
     db.init_app(app)
     login_manager.init_app(app)
-    login_manager.login_view = 'login'
+    # Use the full blueprint endpoint name so url_for can resolve it
+    login_manager.login_view = 'auth.login'
     
     # Import models and routes
     from app.models import User, Expense

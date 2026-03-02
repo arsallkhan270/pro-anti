@@ -49,10 +49,9 @@
         <p>
           <strong>Total Spending:</strong> ${{ "%.2f"|format(amounts|sum) }}
         </p>
-        {% if categories %}
+        {% if highest_category %}
         <p>
-          <strong>Highest Category:</strong> {{ categories[amounts.index(amounts|max)] }} (${{
-          "%.2f"|format(amounts|max) }})
+          <strong>Highest Category:</strong> {{ highest_category }} ({{ "%.2f"|format(highest_amount) }})
         </p>
         {% endif %}
         <p>
@@ -74,42 +73,36 @@
 <script>
   // Category Distribution Chart
   const categoryData = [{
-    labels: {{ categories| tojson }},
-  values: { { amounts | tojson } },
+    labels: {{ categories | tojson }},
+  values: {{ amounts | tojson }},
   type: 'pie',
     marker: {
     colors: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6']
   }
   }];
+
   const categoryLayout = {
-    title: '',
     height: 400,
-    margin: { l: 0, r: 0, t: 20, b: 0 },
-    font: { family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" }
+    margin: { l: 0, r: 0, t: 20, b: 0 }
   };
 
   Plotly.newPlot('categoryChart', categoryData, categoryLayout, { responsive: true });
 
   // Monthly Trend Chart
   const monthlyData = [{
-    x: {{ months| tojson }},
-  y: { { monthly_amounts | tojson } },
+    x: {{ months | tojson }},
+  y: {{ monthly_amounts | tojson }},
   type: 'scatter',
     mode: 'lines+markers',
       line: { color: '#2563eb', width: 3 },
-  marker: { size: 8, color: '#2563eb' },
-  fill: 'tozeroy',
-    fillcolor: 'rgba(37, 99, 235, 0.2)'
+  marker: { size: 8 },
+  fill: 'tozeroy'
   }];
 
   const monthlyLayout = {
-    title: '',
     xaxis: { title: 'Month' },
     yaxis: { title: 'Amount ($)' },
-    height: 400,
-    margin: { l: 50, r: 20, t: 20, b: 50 },
-    font: { family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" },
-    hovermode: 'x unified'
+    height: 400
   };
 
   Plotly.newPlot('monthlyChart', monthlyData, monthlyLayout, { responsive: true });

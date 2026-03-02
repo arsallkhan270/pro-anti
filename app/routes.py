@@ -157,9 +157,23 @@ def analytics():
     
     months = [item[0] for item in monthly_data]
     monthly_amounts = [float(item[1]) for item in monthly_data]
-    
+    # Determine highest category for summary
+    highest_category = None
+    highest_amount = 0
+    if amounts:
+        try:
+            max_amount = max(amounts)
+            max_idx = amounts.index(max_amount)
+            highest_category = categories[max_idx]
+            highest_amount = max_amount
+        except Exception:
+            highest_category = None
+            highest_amount = 0
+
     return render_template('analytics.html',
                          categories=categories,
                          amounts=amounts,
                          months=months,
-                         monthly_amounts=monthly_amounts)
+                         monthly_amounts=monthly_amounts,
+                         highest_category=highest_category,
+                         highest_amount=highest_amount)
