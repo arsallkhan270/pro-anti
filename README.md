@@ -64,7 +64,7 @@ This prototype demonstrates a basic web application for expense tracking with th
 ## 📁 Project Structure
 
 ```
-pro anti/
+CS619-Expense-Tracker-Prototype/
 ├── app/
 │   ├── __init__.py           # Flask app initialization
 │   ├── models.py              # Database models (User, Expense)
@@ -95,7 +95,7 @@ pro anti/
 ### 2. Clone & Navigate
 
 ```bash
-cd "c:\Users\DELL\OneDrive\Desktop\pro anti"
+cd "c:\Users\DELL\OneDrive\Desktop\CS619-Expense-Tracker-Prototype"
 ```
 
 ### 3. Create Virtual Environment (Recommended)
